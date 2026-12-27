@@ -21,6 +21,10 @@ other things, an io/fs.FS containing your HTML templates, drop this
 Handler into your site's http.ServeMux and start viewing Git
 repositories.
 
+In a blob template, `{{.Blob.Size | HumanizeBytes}}` formats the size
+using decimal units (e.g., `1.5 kB` for 1500 bytes). Use `{{.Blob.Size}}`
+for the exact byte count.
+
 The DGit handler supports both [Git HTTP transfer] protocols, so
 read-only repository operations, such as cloning and fetching, are
 supported.
