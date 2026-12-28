@@ -44,7 +44,16 @@ import (
 	"github.com/dustin/go-humanize"
 )
 
-var funcMap = template.FuncMap{"Humanize": humanize.Time}
+var funcMap = template.FuncMap{
+	"Humanize": humanize.Time,
+	// data.Blob.Size is signed, so templates cannot pass it directly to humanize.Bytes.
+	"HumanizeBytes": func(size int64) (string, error) {
+		if size < 0 {
+			return "", fmt.Errorf("negative blob size: %d", size)
+		}
+		return humanize.Bytes(uint64(size)), nil
+	},
+}
 
 // DGit is an [http.Handler] and can therefore be dropped into an
 // [http.ServeMux]. It serves read-only pages with Git repository

@@ -10,6 +10,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Added
 
+- `HumanizeBytes` template function for blob sizes
 - Support for smart clones/pulls
 - Automatic import/format checking with goimports
 - [VCS Autodiscovery Tags] added to sample templates
