@@ -1,7 +1,7 @@
 # See LICENSE file for copyright and license details
 repos:
 -   repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
     -   id: trailing-whitespace
     -   id: end-of-file-fixer
@@ -15,6 +15,6 @@ repos:
     -   id: golangci-lint-fmt
     -   id: golangci-lint
 -   repo: https://github.com/markdownlint/markdownlint
-    rev: v0.13.0
+    rev: v0.18.1
     hooks:
     -   id: markdownlint
