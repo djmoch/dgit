@@ -58,6 +58,10 @@ code tr {
   height: 17px;
 }
 
+code tr.highlight {
+  background-color: #eea;
+}
+
 pre code {
   display: block;
   overflow-x: auto;

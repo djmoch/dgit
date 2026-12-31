@@ -42,6 +42,9 @@ website](https://git.danielmoch.com).
 It has been made publicly available to demonstrate how to incorporate
 DGit into your website.
 
+To link to a line in a source file, append `#L12` to its blob URL.
+Use `#L12-L18` to highlight lines 12 through 18, inclusive.
+
 ## License
 
 ISC.

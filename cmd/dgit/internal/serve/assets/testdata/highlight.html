@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Blob line highlighting</title>
+<script src="../highlight.min.js"></script>
+<pre><code><table>
+<tr id="L1"><td>one</td></tr>
+<tr id="L2"><td>two</td></tr>
+<tr id="L3"><td>three</td></tr>
+<tr id="L4"><td>four</td></tr>
+</table></code></pre>
+<output>Running</output>
+<script>
+	// Open this file in a browser after running go generate.
+	const result = document.querySelector("output");
+	function check(hash, expected) {
+		initHash(hash);
+		const ids = Array.from(document.querySelectorAll("tr.highlight"), row => row.id);
+		if (ids.join(" ") !== expected) {
+			result.textContent = "Failed for " + hash + ": got " + ids.join(" ");
+			throw new Error(result.textContent);
+		}
+	}
+
+	check("#L2-L4", "L2 L3 L4");
+	check("#L1-L2", "L1 L2");
+	check("#L4", "L4");
+	check("", "");
+	check("#L2-L2", "L2");
+	check("#L3-L1", "");
+	check("#L0-L2", "");
+	check("#L1-L999999999", "");
+	check("#other", "");
+	result.textContent = "Passed";
+</script>
